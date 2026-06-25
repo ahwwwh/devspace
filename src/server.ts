@@ -1387,6 +1387,7 @@ export function createServer(config = loadConfig()): RunningServer {
         }
       } else if (initializeRequest) {
         transport = new StreamableHTTPServerTransport({
+          enableJsonResponse: true,
           sessionIdGenerator: () => randomUUID(),
           onsessioninitialized: (newSessionId) => {
             if (transport) transports.set(newSessionId, transport);
